@@ -7,6 +7,7 @@
 <link rel="alternate" hreflang="ja" href="https://bemba-okinawa.netlify.app/drone.html">
 <link rel="alternate" hreflang="en" href="https://bemba-okinawa.netlify.app/drone-en.html">
 <title>Beach Drone Photography — BEMBA Tour Detail</title>
+<link rel="preload" as="image" href="images/video/drone-hero-poster.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
@@ -466,14 +467,27 @@ footer { background: #071422; padding: 32px 24px; text-align: center; }
 
 <!-- HERO -->
 <section class="tour-hero" aria-label="Beach Drone Photography Tour Hero">
-  <img
-    src="images/drone-beach.webp"
-    alt="Aerial drone photography over an Okinawa beach"
+  <video
     class="tour-hero-photo"
-    loading="eager"
-    fetchpriority="high"
-    style="object-position: center center;"
+    id="drone-hero-video"
+    poster="images/video/drone-hero-poster.webp"
+    autoplay muted loop playsinline
+    preload="auto"
+    aria-label="Drone footage of a guest walking through the shallow sea in Uruma City"
+    style="object-position: 33% center;"
   >
+    <source src="images/video/drone-hero-720.mp4" type="video/mp4" media="(min-width: 768px)">
+    <source src="images/video/drone-hero-sp.mp4" type="video/mp4">
+  </video>
+  <script>
+  (function () {
+    var v = document.getElementById('drone-hero-video');
+    if (!v) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce || saveData) { v.removeAttribute('autoplay'); v.preload = 'none'; v.pause(); }
+  })();
+  </script>
   <div class="tour-hero-overlay" aria-hidden="true"></div>
   <div class="tour-hero-content">
     <p class="tour-hero-eyebrow">Special Tour</p>

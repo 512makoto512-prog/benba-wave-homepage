@@ -129,7 +129,7 @@ git push origin main
 - `drone.html` / `drone-en.html` のメイン画像を、オーナー提供のドローン空撮動画（約9.7秒、うるま市）に差し替え。音なし・自動再生・ループ・`playsinline`。
 - ファイル：`site/images/video/drone-hero-720.mp4`（PC用 1280×720、3.6MB）、`drone-hero-sp.mp4`（スマホ用 540×768 縦切り抜き、1.3MB）、`drone-hero-poster.webp`（読み込み中の静止画、106KB）。H.264・30fps・音声なし・メタデータ削除。
 - 「視差効果を減らす（動きを減らす）」設定・データ節約モードでは自動再生せず静止画を表示。
-- 元の静止画 `images/drone-beach.webp` はトップページのツアーカードで引き続き使用。
+- トップページ（日英）の「ビーチ・ドローン空撮」カードも同じ動画に変更（2026-12-05）。PC・タブレットは `drone-hero-720.mp4`、幅540px以下は `drone-card-sp.mp4`（640×480、0.9MB）と `drone-card-poster-sp.webp`。カードが画面に近づいてから読み込み、画面外では一時停止。元の静止画 `images/drone-beach.webp` は現在未使用（ファイルは残している）。
 - 動画を差し替える場合は、同じ設定で変換し、ファイル名を変える（`/images/*` は1年キャッシュのため）。
 
 ## 9. 既知の課題（未対応）

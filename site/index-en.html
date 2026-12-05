@@ -373,6 +373,11 @@ footer { background: #071422; padding: 32px 24px; text-align: center; }
 .foot-links a { color: #C9D3DE; }
 .foot-copy { color: #A9B6C4; }
 
+
+/* ===== DRONE CARD VIDEO 2026-12 ===== */
+.tour-photo video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.tour-card:hover .tour-photo video { transform: scale(1.04); }
+
 /* ===== RENEWAL 2026-11: mobile sticky booking bar ===== */
 .sp-cta { display: none; }
 @media (max-width: 767px) {
@@ -628,7 +633,34 @@ footer { background: #071422; padding: 32px 24px; text-align: center; }
       <!-- Beach Drone Photography -->
       <div class="tour-card tour-card-wide">
         <div class="tour-photo">
-          <img src="images/drone-beach.webp" alt="Aerial view of Okinawa's beach and ocean" width="501" height="1024" loading="lazy" style="object-position:center 35%">
+          <video class="drone-card-video" muted loop playsinline preload="none" aria-label="Drone footage of a guest walking through the shallow sea in Uruma City"
+              data-src-wide="images/video/drone-hero-720.mp4" data-poster-wide="images/video/drone-hero-poster.webp"
+              data-src-sp="images/video/drone-card-sp.mp4" data-poster-sp="images/video/drone-card-poster-sp.webp"
+              width="1280" height="720" style="object-position:30% center"></video>
+            <script>
+            (function () {
+              var v = document.currentScript.previousElementSibling;
+              var sp = window.matchMedia('(max-width: 540px)').matches;
+              var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              var save = navigator.connection && navigator.connection.saveData;
+              var started = false;
+              function start() {
+                if (started) return; started = true;
+                v.poster = v.getAttribute(sp ? 'data-poster-sp' : 'data-poster-wide');
+                if (reduce || save) return;           // 動きを減らす設定・データ節約時は静止画のみ
+                v.src = v.getAttribute(sp ? 'data-src-sp' : 'data-src-wide');
+                v.preload = 'auto';
+                var p = v.play(); if (p && p.catch) p.catch(function () {});
+              }
+              if (!('IntersectionObserver' in window)) { start(); return; }
+              new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                  if (e.isIntersecting) { start(); if (v.src && v.paused && !reduce && !save) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+                  else if (started && !v.paused) { v.pause(); }
+                });
+              }, { rootMargin: '500px 0px' }).observe(v);
+            })();
+            </script>
         </div>
         <div class="tour-foot">
           <h3 class="tour-name">Beach Drone Photography</h3>

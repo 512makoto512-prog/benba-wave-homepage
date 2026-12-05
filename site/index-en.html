@@ -378,6 +378,14 @@ footer { background: #071422; padding: 32px 24px; text-align: center; }
 .tour-photo video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
 .tour-card:hover .tour-photo video { transform: scale(1.04); }
 
+
+/* ===== TOUR CARD: whole card is clickable (2026-12) ===== */
+.tour-card { position: relative; }
+.tour-card .tour-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tour-card .bemba-play { z-index: 5; }
+.tour-card .tour-link:focus-visible { outline: none; }
+.tour-card:has(.tour-link:focus-visible) { outline: 3px solid var(--ocean-ink, #1E766C); outline-offset: 3px; }
+
 /* ===== RENEWAL 2026-11: mobile sticky booking bar ===== */
 .sp-cta { display: none; }
 @media (max-width: 767px) {

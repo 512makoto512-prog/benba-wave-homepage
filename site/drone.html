@@ -470,8 +470,9 @@ footer { background: #071422; padding: 32px 24px; text-align: center; }
   <video
     class="tour-hero-photo"
     id="drone-hero-video"
+    data-bemba-video="hero"
     poster="images/video/drone-hero-poster.webp"
-    autoplay muted loop playsinline
+    muted loop playsinline
     preload="auto"
     aria-label="うるま市の遠浅の海を歩くお客様をドローンで空撮した映像"
     style="object-position: 33% center;"
@@ -479,15 +480,6 @@ footer { background: #071422; padding: 32px 24px; text-align: center; }
     <source src="images/video/drone-hero-720.mp4" type="video/mp4" media="(min-width: 768px)">
     <source src="images/video/drone-hero-sp.mp4" type="video/mp4">
   </video>
-  <script>
-  (function () {
-    var v = document.getElementById('drone-hero-video');
-    if (!v) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var saveData = navigator.connection && navigator.connection.saveData;
-    if (reduce || saveData) { v.removeAttribute('autoplay'); v.preload = 'none'; v.pause(); }
-  })();
-  </script>
   <div class="tour-hero-overlay" aria-hidden="true"></div>
   <div class="tour-hero-content">
     <p class="tour-hero-eyebrow">Special Tour</p>
@@ -817,6 +809,7 @@ if (_lts && _lds) {
   }).observe(target);
 })();
 </script>
+<script src="js/bemba-video.js?v=20261205b" defer></script>
 <script src="js/bemba-analytics.js?v=20261128" defer></script>
 </body>
 </html>
